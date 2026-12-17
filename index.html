@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a3a">
+  <meta name="description" content="A personal, interactive puzzle experience.">
+  <title>A Christmas Puzzle Journey</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./data/puzzles.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">A personal puzzle experience</p>
+      <h1 id="page-title">A Christmas Puzzle Journey</h1>
+      <p class="intro" id="page-intro">Solve each stage to continue. Your progress is saved in this browser.</p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="progress-panel" aria-labelledby="progress-heading">
+      <div class="progress-copy">
+        <h2 id="progress-heading">Your progress</h2>
+        <p id="progress-text" aria-live="polite">Loading progress…</p>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Puzzle progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="progress-fill"></span>
+      </div>
+      <button class="text-button" id="reset-progress" type="button">Reset saved progress</button>
+    </section>
+
+    <div id="storage-notice" class="notice" role="status" hidden></div>
+    <div id="stages" class="stages" aria-live="polite"></div>
+
+    <noscript>
+      <p class="notice">This puzzle experience needs JavaScript enabled in your browser.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for one special person.</p>
+  </footer>
+</body>
+</html>
