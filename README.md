@@ -4,7 +4,7 @@ A small static HTML, CSS, and vanilla JavaScript experience intended for GitHub 
 
 ## Preview locally
 
-Open `index.html` in a modern browser for the Christmas intro page. Select **Begin** to open `puzzles.html`, or open that file directly. The site uses relative paths (`./css/...`, `./js/...`, `./data/...`) so it works from a GitHub Pages project-repository URL as well as a root-domain URL. The intro's present is drawn with CSS and does not require an external image.
+Open `index.html` in a modern browser for the Christmas gift title page. Select **Get Started** to read `intro.html`, then select **Continue to the crossword** to open `puzzles.html`. The site uses relative paths (`./css/...`, `./js/...`, `./data/...`) so it works from a GitHub Pages project-repository URL as well as a root-domain URL. The gift title page uses a photo hosted by Unsplash.
 
 ## Edit the puzzle content
 

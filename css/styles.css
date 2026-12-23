@@ -159,131 +159,45 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
   font-size: clamp(2.7rem, 8vw, 5rem);
   text-shadow: 0 3px 14px rgba(0, 0, 0, .22);
 }
-.present-scene {
+.gift-photo {
   position: relative;
-  isolation: isolate;
   width: min(100%, 700px);
-  height: clamp(340px, 52vw, 430px);
+  height: clamp(320px, 56vw, 470px);
   margin: 0 auto;
   overflow: hidden;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 16% 24%, rgba(255, 240, 189, .75) 0 2px, transparent 4px),
-    radial-gradient(circle at 83% 25%, rgba(255, 240, 189, .62) 0 3px, transparent 5px),
-    radial-gradient(circle at 72% 68%, rgba(255, 240, 189, .48) 0 2px, transparent 4px),
-    linear-gradient(145deg, #1b5a42, #123d31 65%, #0d3027);
+  border: 8px solid rgba(255, 250, 240, .94);
+  border-radius: 8px;
+  background: #7a332c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
 }
-.present-scene::before,
-.present-scene::after {
+.gift-photo::after {
   position: absolute;
-  z-index: -1;
-  width: 12px;
-  height: 12px;
-  border: 3px solid #d5ad64;
-  border-radius: 50%;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(20, 37, 27, .08), transparent 48%, rgba(42, 19, 16, .2));
   content: "";
+  pointer-events: none;
 }
-.present-scene::before { top: 18%; left: 24%; }
-.present-scene::after { top: 25%; right: 22%; width: 9px; height: 9px; border-color: #a94345; }
-.present-box {
-  position: absolute;
-  z-index: 1;
-  bottom: 2rem;
-  left: 50%;
-  width: min(78%, 560px);
-  height: 220px;
-  border-radius: 4px 4px 12px 12px;
-  background: linear-gradient(100deg, #a92136, #d83b4e 48%, #a91d32);
-  box-shadow: 0 26px 38px rgba(0, 0, 0, .38);
-  transform: translateX(-50%);
-}
-.present-ribbon {
-  position: absolute;
-  background: linear-gradient(90deg, #c79543, #f1d38a 48%, #c79543);
-  box-shadow: inset 0 0 0 1px rgba(255, 248, 218, .3);
-}
-.present-ribbon-vertical {
-  z-index: 3;
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 23px);
-  width: 46px;
-}
-.present-ribbon-horizontal {
-  z-index: 3;
-  top: -23px;
-  right: -14px;
-  left: -14px;
-  height: 55px;
-  border-radius: 6px;
-}
-.present-lid {
-  position: absolute;
-  z-index: 2;
-  top: -24px;
-  right: -14px;
-  left: -14px;
-  height: 56px;
-  border-radius: 6px;
-  background: linear-gradient(100deg, #bd2a3d, #e24958 48%, #bc263b);
-  box-shadow: 0 5px 8px rgba(65, 8, 18, .35);
-}
-.present-bow {
-  position: absolute;
-  z-index: 5;
-  top: -90px;
-  left: 50%;
-  width: 180px;
-  height: 80px;
-  transform: translateX(-50%);
-}
-.bow-loop {
-  position: absolute;
-  top: 18px;
-  width: 78px;
-  height: 48px;
-  border: 12px solid #e5c273;
-  border-radius: 70% 30% 65% 35%;
-  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .2));
-}
-.bow-loop-left { left: 11px; transform: rotate(22deg); }
-.bow-loop-right { right: 11px; transform: scaleX(-1) rotate(22deg); }
-.bow-knot {
-  position: absolute;
-  top: 31px;
-  left: 50%;
-  width: 38px;
-  height: 30px;
-  border-radius: 45%;
-  background: linear-gradient(100deg, #c79543, #f1d38a 48%, #c79543);
-  box-shadow: 0 3px 5px rgba(0, 0, 0, .2);
-  transform: translateX(-50%);
-}
-.gift-tag-cord {
-  position: absolute;
-  z-index: 4;
-  top: 37%;
-  right: 19%;
-  width: 2px;
-  height: 72px;
-  background: #e4c889;
-  transform: rotate(-8deg);
+.gift-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .gift-tag {
   position: absolute;
   z-index: 6;
-  top: 52%;
-  right: 8%;
+  right: clamp(1rem, 5vw, 2.5rem);
+  bottom: clamp(1rem, 4vw, 2rem);
   display: grid;
   justify-items: start;
-  width: 155px;
+  min-width: 145px;
   padding: .9rem 1.05rem 1rem;
   color: #47392c;
   background: #fff4d8;
   border: 1px solid #dfc999;
   border-radius: 3px 3px 14px 3px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .24);
-  transform: rotate(4deg);
+  transform: rotate(3deg);
 }
 .gift-tag::before {
   position: absolute;
@@ -297,18 +211,6 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
   content: "";
   transform: translateX(-50%);
 }
-.gift-tag::after {
-  position: absolute;
-  top: .35rem;
-  left: 50%;
-  width: .48rem;
-  height: .48rem;
-  border: 1px solid #c9b78e;
-  border-radius: 50%;
-  background: #fffaf0;
-  content: "";
-  transform: translateX(-50%);
-}
 .gift-tag-label {
   color: #786b56;
   font-size: .62rem;
@@ -318,7 +220,7 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
 }
 .gift-tag-name {
   margin: -.05rem 0 .08rem;
-  font-family: "Segoe Script", "Bradley Hand", "Apple Chancery", cursive;
+  font-family: "URW Chancery L", "Apple Chancery", "Segoe Script", "Bradley Hand", cursive;
   font-size: 1.55rem;
   font-style: italic;
   line-height: 1.15;
@@ -354,6 +256,19 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
 .begin-link:hover { background: #f0daa5; transform: translateY(-2px); }
 .begin-link:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 
+.journey-intro-page { min-height: 100vh; }
+.journey-intro-shell { width: min(100% - 2rem, 820px); margin: 2rem auto 3rem; }
+.journey-intro-card {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.journey-intro-card p { margin: 0 0 1.2rem; font-size: 1.05rem; line-height: 1.8; }
+.journey-intro-card .journey-good-luck { margin-top: 1.6rem; color: var(--evergreen); font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; font-weight: 700; }
+.journey-intro-card .begin-link { margin-top: .35rem; }
+
 @media (max-width: 620px) {
   .header-inner { padding: 2.4rem 1rem 2.2rem; }
   .page-shell { width: min(100% - 1rem, 880px); margin-top: 1rem; }
@@ -361,14 +276,8 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
   .puzzle-list { grid-template-columns: 1fr; }
   .stage-card { padding: 1rem; }
   .intro-shell { width: min(100% - 1.25rem, 780px); padding-top: 2.8rem; }
-  .present-scene { height: min(100vw, 380px); min-height: 330px; }
-  .present-box { bottom: 2.2rem; height: 180px; }
-  .present-ribbon-vertical { left: calc(50% - 17px); width: 34px; }
-  .present-ribbon-horizontal { top: -19px; height: 44px; }
-  .present-lid { top: -20px; height: 45px; }
-  .present-bow { top: -78px; transform: translateX(-50%) scale(.82); }
-  .gift-tag-cord { top: 39%; right: 28%; height: 47px; }
-  .gift-tag { top: 53%; right: 8%; width: 140px; padding: .75rem .85rem .8rem; }
+  .gift-photo { height: min(110vw, 420px); border-width: 6px; }
+  .gift-tag { right: .8rem; bottom: .8rem; min-width: 130px; padding: .75rem .85rem .8rem; }
   .gift-tag-name { font-size: 1.35rem; }
   .crossword-shell { width: min(100% - 1rem, 660px); margin-top: 1rem; }
   .crossword-layout { grid-template-columns: 1fr; }
