@@ -4,7 +4,7 @@ A small static HTML, CSS, and vanilla JavaScript experience intended for GitHub 
 
 ## Preview locally
 
-Open `index.html` in a modern browser, or serve the repository directory with any simple static web server. The site uses relative paths (`./css/...`, `./js/...`, `./data/...`) so it works from a GitHub Pages project-repository URL as well as a root-domain URL.
+Open `index.html` in a modern browser for the Christmas intro page. Select **Begin** to open `puzzles.html`, or open that file directly. The site uses relative paths (`./css/...`, `./js/...`, `./data/...`) so it works from a GitHub Pages project-repository URL as well as a root-domain URL. The intro uses a photo hosted by Unsplash.
 
 ## Edit the puzzle content
 
