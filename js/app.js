@@ -91,6 +91,56 @@
     }).join('') + '</div>';
   }
 
+  function renderCrosswordGrid(stage) {
+    if (stage.type !== 'crossword' || !stage.gridRows || !stage.gridCols) return '';
+
+    const occupied = new Map();
+    const starts = new Map();
+    (stage.items || []).forEach(function (item) {
+      if (item.gridRow === undefined || item.gridCol === undefined) return;
+      const answer = normalizeAnswer(item.answer);
+      for (let index = 0; index < answer.length; index += 1) {
+        const row = item.gridRow + (item.gridDirection === 'down' ? index : 0);
+        const col = item.gridCol + (item.gridDirection === 'across' ? index : 0);
+        const key = row + ':' + col;
+        const expected = answer[index];
+        const existing = occupied.get(key);
+        if (existing && existing !== expected) return;
+        occupied.set(key, expected);
+      }
+      starts.set(item.gridRow + ':' + item.gridCol, item.number);
+    });
+
+    let html = '<div class="crossword-grid" role="grid" aria-label="Crossword grid" style="--grid-columns:' + stage.gridCols + '">';
+    for (let row = 0; row < stage.gridRows; row += 1) {
+      for (let col = 0; col < stage.gridCols; col += 1) {
+        const key = row + ':' + col;
+        const letter = occupied.get(key);
+        if (!letter) {
+          html += '<span class="crossword-cell is-block" role="gridcell"></span>';
+          continue;
+        }
+        const solvedLetter = (stage.items || []).some(function (item) {
+          if (!isCorrect(item) || item.gridRow === undefined || item.gridCol === undefined) return false;
+          const answer = normalizeAnswer(item.answer);
+          for (let index = 0; index < answer.length; index += 1) {
+            const itemRow = item.gridRow + (item.gridDirection === 'down' ? index : 0);
+            const itemCol = item.gridCol + (item.gridDirection === 'across' ? index : 0);
+            if (itemRow === row && itemCol === col) return true;
+          }
+          return false;
+        });
+        const startNumber = starts.get(key);
+        html += '<span class="crossword-cell' + (solvedLetter ? ' is-filled' : '') + '" role="gridcell">' +
+          (startNumber ? '<span class="crossword-number">' + escapeHTML(startNumber) + '</span>' : '') +
+          (solvedLetter ? '<span class="crossword-letter">' + escapeHTML(letter.toUpperCase()) + '</span>' : '') +
+          '</span>';
+      }
+    }
+    html += '</div>';
+    return html;
+  }
+
   function renderItem(item, stageType) {
     const correct = isCorrect(item);
     const value = state.answers[item.id] || '';
@@ -116,6 +166,7 @@
     const complete = stageComplete(stage);
     const status = complete ? 'Complete' : (unlocked ? 'Ready' : 'Locked');
     const stageId = 'stage-' + escapeHTML(stage.id);
+    const grid = renderCrosswordGrid(stage);
     const items = (stage.items || []).map(function (item) { return renderItem(item, stage.type); }).join('');
     const reveal = stage.type === 'final' && complete
       ? '<div class="gift-reveal"><h3>' + escapeHTML(content.revealHeading || 'Your reveal') + '</h3><p>' + escapeHTML(content.giftReveal || 'Your gift reveal goes here.') + '</p></div>'
@@ -125,6 +176,7 @@
       '<div class="stage-heading"><div><p class="eyebrow">Stage ' + (index + 1) + '</p><h2 id="heading-' + escapeHTML(stage.id) + '">' + escapeHTML(stage.title || 'Puzzle stage') + '</h2></div><span class="stage-status">' + status + '</span></div>' +
       (stage.description ? '<p class="stage-description">' + escapeHTML(stage.description) + '</p>' : '') +
       (!unlocked ? '<p class="lock-message">Complete the previous stage to unlock this one.</p>' : '') +
+      grid +
       '<div class="puzzle-list">' + items + '</div>' + reveal +
       '</section>';
   }

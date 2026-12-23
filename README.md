@@ -20,9 +20,9 @@ Each puzzle item uses this shape:
 - `answer` is the primary accepted answer. `acceptedAnswers` is optional and can contain accepted variants.
 - Use one `hint` string per item, or omit `hint` to have no hint button.
 - Matching ignores case, punctuation, spaces, and accents.
-- Crossword letter boxes use the length of the configured answer. The starter crossword is a set of answer-entry slots rather than an intersecting grid; actual crossword crossings and placement depend on your final answers and layout.
+- Crossword entries use `gridRow`, `gridCol`, and `gridDirection` to place answers in the visual grid. Row and column values are zero-based.
 - Edit `giftReveal` and `revealHeading` for the final gift message.
-- The starter data has 16 crossword placeholders, 10 anagram placeholders, 8 question placeholders, and one final-answer placeholder. All example copy and answer strings are neutral placeholders, not puzzle content.
+- The crossword currently contains 14 configured entries. Later stages still contain placeholder data until their content is supplied.
 
 Changing a puzzle's `id` or `storageKey` starts a fresh local progress record. To clear saved progress manually, use **Reset saved progress** on the page.
 
