@@ -4,41 +4,59 @@
   const content = window.PUZZLE_CONTENT;
   const storageKey = content && content.storageKey ? content.storageKey : 'christmas-puzzle-progress-v1';
   const stagesRoot = document.getElementById('stages');
-  const progressText = document.getElementById('progress-text');
-  const progressBar = document.querySelector('.progress-track');
-  const progressFill = document.querySelector('.progress-fill');
   const storageNotice = document.getElementById('storage-notice');
+  const crossword = content && Array.isArray(content.stages)
+    ? content.stages.find(function (stage) { return stage.type === 'crossword'; })
+    : null;
   let storageAvailable = true;
+  let grid;
+  let cellInputs;
+  let activeEntryId = null;
   let state = loadState();
 
-  if (!content || !Array.isArray(content.stages)) {
-    stagesRoot.innerHTML = '<p class="notice">Puzzle content could not be loaded. Check data/puzzles.js.</p>';
+  if (!crossword) {
+    stagesRoot.innerHTML = '<p class="notice">Crossword content could not be loaded. Check data/puzzles.js.</p>';
     return;
   }
 
-  document.title = content.title || document.title;
-  document.getElementById('page-title').textContent = content.title || 'A Puzzle Journey';
-  document.getElementById('page-intro').textContent = content.intro || '';
+  try {
+    grid = buildGrid(crossword);
+  } catch (error) {
+    stagesRoot.innerHTML = '<p class="notice">The crossword layout is invalid. Check the entries and grid positions in data/puzzles.js.</p>';
+    return;
+  }
+
+  cellInputs = new Map();
+  document.title = 'Christmas Crossword';
 
   function loadState() {
     try {
       const saved = window.localStorage.getItem(storageKey);
-      if (!saved) return { answers: {}, hints: {} };
+      if (!saved) return { grid: {}, submitted: false, hints: {} };
       const parsed = JSON.parse(saved);
+      let savedGrid = parsed && parsed.grid && typeof parsed.grid === 'object' ? parsed.grid : null;
+      if (!savedGrid && parsed && parsed.answers && crossword) {
+        savedGrid = migrateAnswers(parsed.answers);
+      }
       return {
-        answers: parsed && parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+        grid: savedGrid || {},
+        submitted: Boolean(parsed && parsed.submitted),
         hints: parsed && parsed.hints && typeof parsed.hints === 'object' ? parsed.hints : {}
       };
     } catch (error) {
       storageAvailable = false;
-      return { answers: {}, hints: {} };
+      return { grid: {}, submitted: false, hints: {} };
     }
   }
 
   function saveState() {
     if (!storageAvailable) return;
     try {
-      window.localStorage.setItem(storageKey, JSON.stringify(state));
+      window.localStorage.setItem(storageKey, JSON.stringify({
+        grid: state.grid,
+        submitted: state.submitted,
+        hints: state.hints
+      }));
     } catch (error) {
       storageAvailable = false;
       storageNotice.hidden = false;
@@ -54,15 +72,61 @@
       .replace(/[^\p{L}\p{N}]/gu, '');
   }
 
-  function acceptedAnswers(item) {
-    const values = Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers : [];
-    if (item.answer !== undefined && item.answer !== null) values.unshift(item.answer);
-    return [...new Set(values.map(normalizeAnswer).filter(Boolean))];
+  function cellKey(row, col) {
+    return row + ':' + col;
   }
 
-  function isCorrect(item) {
-    const response = normalizeAnswer(state.answers[item.id]);
-    return response.length > 0 && acceptedAnswers(item).includes(response);
+  function itemCells(item) {
+    const answer = normalizeAnswer(item.answer).toUpperCase();
+    return Array.from(answer).map(function (_letter, index) {
+      return {
+        row: item.gridRow + (item.gridDirection === 'down' ? index : 0),
+        col: item.gridCol + (item.gridDirection === 'across' ? index : 0)
+      };
+    });
+  }
+
+  function buildGrid(stage) {
+    if (!stage.gridRows || !stage.gridCols || !Array.isArray(stage.items)) {
+      throw new Error('Missing grid dimensions or entries.');
+    }
+
+    const cells = new Map();
+    stage.items.forEach(function (item) {
+      if (item.gridDirection !== 'across' && item.gridDirection !== 'down') {
+        throw new Error('Unknown entry direction.');
+      }
+      const answer = normalizeAnswer(item.answer).toUpperCase();
+      itemCells(item).forEach(function (position, index) {
+        if (position.row < 0 || position.row >= stage.gridRows || position.col < 0 || position.col >= stage.gridCols) {
+          throw new Error('Entry extends beyond the grid.');
+        }
+        const key = cellKey(position.row, position.col);
+        const cell = cells.get(key) || { row: position.row, col: position.col, letter: answer[index], number: null, entries: [] };
+        if (cell.letter !== answer[index]) throw new Error('Crossing answers do not match.');
+        cell.entries.push({ item: item, index: index });
+        cells.set(key, cell);
+      });
+      const startCell = cells.get(cellKey(item.gridRow, item.gridCol));
+      if (startCell.number && startCell.number !== item.number) {
+        throw new Error('Two entries have different numbers at the same start square.');
+      }
+      startCell.number = item.number;
+    });
+    return cells;
+  }
+
+  function migrateAnswers(answers) {
+    const migrated = {};
+    crossword.items.forEach(function (item) {
+      const answer = normalizeAnswer(item.answer).toUpperCase();
+      const savedAnswer = normalizeAnswer(answers[item.id]).toUpperCase();
+      if (answer !== savedAnswer) return;
+      itemCells(item).forEach(function (position, index) {
+        migrated[cellKey(position.row, position.col)] = answer[index];
+      });
+    });
+    return migrated;
   }
 
   function escapeHTML(value) {
@@ -71,168 +135,268 @@
     });
   }
 
-  function getAllItems() {
-    return content.stages.flatMap(function (stage) { return stage.items || []; });
+  function entryLabel(item) {
+    return item.number + ' ' + (item.gridDirection === 'across' ? 'Across' : 'Down');
   }
 
-  function stageComplete(stage) {
-    return (stage.items || []).length > 0 && stage.items.every(isCorrect);
+  function renderClue(item) {
+    const hintOpen = Boolean(state.hints[item.id]);
+    return '<li class="clue-entry" data-clue-entry="' + escapeHTML(item.id) + '">' +
+      '<button class="clue-trigger" type="button" data-clue-item="' + escapeHTML(item.id) + '">' +
+      '<span class="clue-number">' + escapeHTML(item.number) + '</span>' +
+      '<span class="clue-copy"><span class="clue-direction-label">' + (item.gridDirection === 'across' ? 'Across' : 'Down') + '</span>' +
+      escapeHTML(item.prompt || 'Clue placeholder') + '</span></button>' +
+      (item.hint ? '<button class="hint-button" type="button" data-hint-button="' + escapeHTML(item.id) + '" aria-expanded="' + hintOpen + '">' +
+        (hintOpen ? 'Hide hint' : 'Show hint') + '</button>' +
+        '<p class="hint-text" data-hint-text="' + escapeHTML(item.id) + '"' + (hintOpen ? '' : ' hidden') + '>' + escapeHTML(item.hint) + '</p>' : '') +
+      '</li>';
   }
 
-  function stageUnlocked(stageIndex) {
-    return stageIndex === 0 || content.stages.slice(0, stageIndex).every(stageComplete);
+  function renderClues(direction) {
+    const entries = crossword.items.filter(function (item) { return item.gridDirection === direction; });
+    return '<section class="clue-direction" aria-labelledby="clues-' + direction + '">' +
+      '<h3 id="clues-' + direction + '">' + (direction === 'across' ? 'Across' : 'Down') + '</h3>' +
+      '<ol class="clue-list">' + entries.map(renderClue).join('') + '</ol></section>';
   }
 
-  function renderCells(item) {
-    const answer = (item.answer || (item.acceptedAnswers || [])[0] || '').toString();
-    const length = Math.max(1, Array.from(normalizeAnswer(answer)).length);
-    return '<div class="answer-cells" aria-hidden="true">' + Array.from({ length: length }).map(function () {
-      return '<span class="answer-cell"></span>';
-    }).join('') + '</div>';
+  function renderCell(cell) {
+    if (!cell) return '<span class="crossword-block" aria-hidden="true"></span>';
+
+    const key = cellKey(cell.row, cell.col);
+    const value = state.grid[key] || '';
+    const number = cell.number
+      ? '<span class="crossword-number" aria-hidden="true">' + escapeHTML(cell.number) + '</span>'
+      : '';
+    const classes = ['crossword-input'];
+    if (state.submitted) {
+      const correct = cell.entries.every(function (entry) { return isCorrect(entry.item); });
+      classes.push(correct ? 'is-correct' : 'is-incorrect');
+    }
+    const membership = cell.entries.map(function (entry) { return entry.item.id; }).join(' ');
+    const label = cell.entries.map(function (entry) {
+      return entryLabel(entry.item) + ', letter ' + (entry.index + 1);
+    }).join(' and ');
+
+    return '<label class="crossword-cell">' + number +
+      '<input class="' + classes.join(' ') + '" type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false"' +
+      ' aria-label="' + escapeHTML(label) + '"' +
+      (state.submitted ? ' aria-invalid="' + String(!cell.entries.every(function (entry) { return isCorrect(entry.item); })) + '"' : '') +
+      ' data-grid-input="' + key + '" data-row="' + cell.row + '" data-col="' + cell.col + '" data-entries="' + escapeHTML(membership) + '"' +
+      ' value="' + escapeHTML(value) + '"></label>';
   }
 
-  function renderCrosswordGrid(stage) {
-    if (stage.type !== 'crossword' || !stage.gridRows || !stage.gridCols) return '';
-
-    const occupied = new Map();
-    const starts = new Map();
-    (stage.items || []).forEach(function (item) {
-      if (item.gridRow === undefined || item.gridCol === undefined) return;
-      const answer = normalizeAnswer(item.answer);
-      for (let index = 0; index < answer.length; index += 1) {
-        const row = item.gridRow + (item.gridDirection === 'down' ? index : 0);
-        const col = item.gridCol + (item.gridDirection === 'across' ? index : 0);
-        const key = row + ':' + col;
-        const expected = answer[index];
-        const existing = occupied.get(key);
-        if (existing && existing !== expected) return;
-        occupied.set(key, expected);
-      }
-      starts.set(item.gridRow + ':' + item.gridCol, item.number);
-    });
-
-    let html = '<div class="crossword-grid" role="grid" aria-label="Crossword grid" style="--grid-columns:' + stage.gridCols + '">';
-    for (let row = 0; row < stage.gridRows; row += 1) {
-      for (let col = 0; col < stage.gridCols; col += 1) {
-        const key = row + ':' + col;
-        const letter = occupied.get(key);
-        if (!letter) {
-          html += '<span class="crossword-cell is-block" role="gridcell"></span>';
-          continue;
-        }
-        const solvedLetter = (stage.items || []).some(function (item) {
-          if (!isCorrect(item) || item.gridRow === undefined || item.gridCol === undefined) return false;
-          const answer = normalizeAnswer(item.answer);
-          for (let index = 0; index < answer.length; index += 1) {
-            const itemRow = item.gridRow + (item.gridDirection === 'down' ? index : 0);
-            const itemCol = item.gridCol + (item.gridDirection === 'across' ? index : 0);
-            if (itemRow === row && itemCol === col) return true;
-          }
-          return false;
-        });
-        const startNumber = starts.get(key);
-        html += '<span class="crossword-cell' + (solvedLetter ? ' is-filled' : '') + '" role="gridcell">' +
-          (startNumber ? '<span class="crossword-number">' + escapeHTML(startNumber) + '</span>' : '') +
-          (solvedLetter ? '<span class="crossword-letter">' + escapeHTML(letter.toUpperCase()) + '</span>' : '') +
-          '</span>';
+  function renderCrosswordGrid() {
+    let html = '<div class="crossword-grid" role="group" aria-label="Crossword grid" style="--grid-columns:' +
+      crossword.gridCols + ';--grid-rows:' + crossword.gridRows + '">';
+    for (let row = 0; row < crossword.gridRows; row += 1) {
+      for (let col = 0; col < crossword.gridCols; col += 1) {
+        html += renderCell(grid.get(cellKey(row, col)));
       }
     }
     html += '</div>';
     return html;
   }
 
-  function renderItem(item, stageType) {
-    const correct = isCorrect(item);
-    const value = state.answers[item.id] || '';
-    const hint = item.hint;
-    const hintOpen = Boolean(state.hints[item.id]);
-    const inputId = 'answer-' + item.id;
-    const feedbackId = 'feedback-' + item.id;
-    const className = 'puzzle-card' + (correct ? ' is-correct' : '');
-    const slot = stageType === 'crossword' ? renderCells(item) : '';
-
-    return '<article class="' + className + '" data-item-id="' + escapeHTML(item.id) + '">' +
-      '<div class="puzzle-card-heading"><span class="item-number">' + escapeHTML(item.number || '') + '</span>' +
-      '<label for="' + escapeHTML(inputId) + '">' + escapeHTML(item.prompt || 'Puzzle prompt placeholder') + '</label></div>' +
-      slot +
-      '<div class="answer-row"><input id="' + escapeHTML(inputId) + '" class="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer-input="' + escapeHTML(item.id) + '" value="' + escapeHTML(value) + '" aria-describedby="' + escapeHTML(feedbackId) + '" placeholder="Your answer"' + (correct ? ' aria-invalid="false"' : '') + '>' +
-      '<span id="' + escapeHTML(feedbackId) + '" class="feedback" aria-live="polite">' + (correct ? 'Correct — answer saved.' : (value ? 'Not quite. Try again.' : '')) + '</span></div>' +
-      (hint ? '<div class="hint-area"><button class="hint-button" type="button" data-hint-button="' + escapeHTML(item.id) + '" aria-expanded="' + hintOpen + '">' + (hintOpen ? 'Hide hint' : 'Show hint') + '</button><p class="hint-text" data-hint-text="' + escapeHTML(item.id) + '"' + (hintOpen ? '' : ' hidden') + '>' + escapeHTML(hint) + '</p></div>' : '') +
-      '</article>';
+  function renderStage() {
+    const html = '<section class="crossword-stage" aria-labelledby="crossword-heading">' +
+      '<h2 id="crossword-heading" class="visually-hidden">Crossword puzzle</h2>' +
+      '<div class="crossword-layout">' +
+      renderCrosswordGrid() +
+      '<div class="clue-panel" aria-label="Crossword clues">' +
+      renderClues('across') + renderClues('down') +
+      '</div></div>' +
+      '<div class="crossword-submit-area">' +
+      '<button id="submit-crossword" class="submit-button" type="button"' + (allCellsFilled() ? '' : ' hidden') + '>Submit answers</button>' +
+      '<p id="crossword-feedback" class="crossword-feedback" role="status" aria-live="polite"></p>' +
+      '</div></section>';
+    stagesRoot.innerHTML = html;
+    cellInputs = new Map();
+    stagesRoot.querySelectorAll('[data-grid-input]').forEach(function (input) {
+      cellInputs.set(input.getAttribute('data-grid-input'), input);
+    });
+    updateResult();
   }
 
-  function renderStage(stage, index) {
-    const unlocked = stageUnlocked(index);
-    const complete = stageComplete(stage);
-    const status = complete ? 'Complete' : (unlocked ? 'Ready' : 'Locked');
-    const stageId = 'stage-' + escapeHTML(stage.id);
-    const grid = renderCrosswordGrid(stage);
-    const items = (stage.items || []).map(function (item) { return renderItem(item, stage.type); }).join('');
-    const reveal = stage.type === 'final' && complete
-      ? '<div class="gift-reveal"><h3>' + escapeHTML(content.revealHeading || 'Your reveal') + '</h3><p>' + escapeHTML(content.giftReveal || 'Your gift reveal goes here.') + '</p></div>'
-      : '';
-
-    return '<section class="stage-card' + (unlocked ? '' : ' is-locked') + (complete ? ' is-complete' : '') + '" id="' + stageId + '" aria-labelledby="heading-' + escapeHTML(stage.id) + '">' +
-      '<div class="stage-heading"><div><p class="eyebrow">Stage ' + (index + 1) + '</p><h2 id="heading-' + escapeHTML(stage.id) + '">' + escapeHTML(stage.title || 'Puzzle stage') + '</h2></div><span class="stage-status">' + status + '</span></div>' +
-      (stage.description ? '<p class="stage-description">' + escapeHTML(stage.description) + '</p>' : '') +
-      (!unlocked ? '<p class="lock-message">Complete the previous stage to unlock this one.</p>' : '') +
-      grid +
-      '<div class="puzzle-list">' + items + '</div>' + reveal +
-      '</section>';
+  function isCorrect(item) {
+    const entered = itemCells(item).map(function (position) {
+      return state.grid[cellKey(position.row, position.col)] || '';
+    }).join('');
+    return normalizeAnswer(entered) === normalizeAnswer(item.answer);
   }
 
-  function render() {
-    stagesRoot.innerHTML = content.stages.map(renderStage).join('');
-    updateProgress();
+  function allCellsFilled() {
+    return Array.from(grid.keys()).every(function (key) {
+      return normalizeAnswer(state.grid[key]).length === 1;
+    });
   }
 
-  function updateProgress() {
-    const items = getAllItems();
-    const solved = items.filter(isCorrect).length;
-    const percent = items.length ? Math.round((solved / items.length) * 100) : 0;
-    progressText.textContent = solved + ' of ' + items.length + ' answers solved';
-    progressBar.setAttribute('aria-valuenow', String(percent));
-    progressFill.style.width = percent + '%';
+  function updateSubmitAvailability() {
+    const button = document.getElementById('submit-crossword');
+    if (button) button.hidden = !allCellsFilled();
   }
+
+  function updateResult() {
+    const feedback = document.getElementById('crossword-feedback');
+    if (!feedback) return;
+
+    crossword.items.forEach(function (item) {
+      const clue = stagesRoot.querySelector('[data-clue-entry="' + CSS.escape(item.id) + '"]');
+      if (clue) {
+        clue.classList.toggle('is-correct', state.submitted && isCorrect(item));
+        clue.classList.toggle('is-incorrect', state.submitted && !isCorrect(item));
+      }
+    });
+    cellInputs.forEach(function (input, key) {
+      input.classList.remove('is-correct', 'is-incorrect');
+      input.removeAttribute('aria-invalid');
+      if (!state.submitted) return;
+      const cell = grid.get(key);
+      const correct = cell.entries.every(function (entry) { return isCorrect(entry.item); });
+      input.classList.add(correct ? 'is-correct' : 'is-incorrect');
+      input.setAttribute('aria-invalid', String(!correct));
+    });
+
+    if (!state.submitted) {
+      feedback.textContent = '';
+      return;
+    }
+    const complete = crossword.items.every(isCorrect);
+    feedback.textContent = complete
+      ? 'Every answer is correct. Crossword complete!'
+      : 'Some answers are incorrect. Correct entries are green; incorrect entries are red.';
+    feedback.classList.toggle('is-complete', complete);
+    feedback.classList.toggle('has-errors', !complete);
+  }
+
+  function setActiveEntry(itemId) {
+    activeEntryId = itemId;
+    stagesRoot.querySelectorAll('[data-clue-entry]').forEach(function (clue) {
+      clue.classList.toggle('is-active', clue.getAttribute('data-clue-entry') === itemId);
+    });
+    cellInputs.forEach(function (input, key) {
+      const cell = grid.get(key);
+      input.classList.toggle('is-active', cell.entries.some(function (entry) { return entry.item.id === itemId; }));
+    });
+  }
+
+  function focusEntry(item) {
+    setActiveEntry(item.id);
+    const start = cellInputs.get(cellKey(item.gridRow, item.gridCol));
+    if (start) start.focus();
+  }
+
+  function focusNextCell(item, row, col) {
+    const cells = itemCells(item);
+    const currentIndex = cells.findIndex(function (position) { return position.row === row && position.col === col; });
+    const next = currentIndex >= 0 ? cells[currentIndex + 1] : null;
+    if (next) {
+      const nextInput = cellInputs.get(cellKey(next.row, next.col));
+      if (nextInput) nextInput.focus();
+    }
+  }
+
+  function clearSubmission() {
+    if (!state.submitted) return;
+    state.submitted = false;
+    const feedback = document.getElementById('crossword-feedback');
+    if (feedback) feedback.classList.remove('is-complete', 'has-errors');
+    updateResult();
+  }
+
+  stagesRoot.addEventListener('focusin', function (event) {
+    const input = event.target.closest('[data-grid-input]');
+    if (!input) return;
+    const cell = grid.get(input.getAttribute('data-grid-input'));
+    const activeIsHere = cell.entries.some(function (entry) { return entry.item.id === activeEntryId; });
+    if (!activeIsHere && cell.entries.length) setActiveEntry(cell.entries[0].item.id);
+  });
+
+  stagesRoot.addEventListener('keydown', function (event) {
+    const input = event.target.closest('[data-grid-input]');
+    if (!input) return;
+    const row = Number(input.getAttribute('data-row'));
+    const col = Number(input.getAttribute('data-col'));
+    const directions = {
+      ArrowUp: [-1, 0],
+      ArrowDown: [1, 0],
+      ArrowLeft: [0, -1],
+      ArrowRight: [0, 1]
+    };
+    if (directions[event.key]) {
+      const delta = directions[event.key];
+      const next = cellInputs.get(cellKey(row + delta[0], col + delta[1]));
+      if (next) {
+        event.preventDefault();
+        next.focus();
+      }
+      return;
+    }
+    if (event.key === 'Backspace' && !input.value && activeEntryId) {
+      const item = crossword.items.find(function (entry) { return entry.id === activeEntryId; });
+      if (!item) return;
+      const cells = itemCells(item);
+      const index = cells.findIndex(function (position) { return position.row === row && position.col === col; });
+      if (index > 0) {
+        event.preventDefault();
+        const previous = cells[index - 1];
+        const previousInput = cellInputs.get(cellKey(previous.row, previous.col));
+        if (previousInput) previousInput.focus();
+      }
+    }
+  });
 
   stagesRoot.addEventListener('input', function (event) {
-    const input = event.target.closest('[data-answer-input]');
+    const input = event.target.closest('[data-grid-input]');
     if (!input) return;
-    const itemId = input.getAttribute('data-answer-input');
-    const before = content.stages.map(stageComplete).join(',');
-    state.answers[itemId] = input.value;
+    const key = input.getAttribute('data-grid-input');
+    const value = Array.from(normalizeAnswer(input.value).toUpperCase()).slice(-1).join('');
+    input.value = value;
+    if (value) state.grid[key] = value;
+    else delete state.grid[key];
+    clearSubmission();
     saveState();
-    const item = getAllItems().find(function (entry) { return entry.id === itemId; });
-    const feedback = document.getElementById('feedback-' + itemId);
-    const correct = item && isCorrect(item);
-    feedback.textContent = correct ? 'Correct — answer saved.' : (input.value ? 'Not quite. Try again.' : '');
-    input.setAttribute('aria-invalid', correct || !input.value ? 'false' : 'true');
-    const after = content.stages.map(stageComplete).join(',');
-    if (before !== after) render();
-    else {
-      const card = input.closest('.puzzle-card');
-      if (card) card.classList.toggle('is-correct', Boolean(correct));
-      updateProgress();
+    updateSubmitAvailability();
+    if (value && activeEntryId) {
+      const activeItem = crossword.items.find(function (item) { return item.id === activeEntryId; });
+      if (activeItem) {
+        focusNextCell(
+          activeItem,
+          Number(input.getAttribute('data-row')),
+          Number(input.getAttribute('data-col'))
+        );
+      }
     }
   });
 
   stagesRoot.addEventListener('click', function (event) {
-    const button = event.target.closest('[data-hint-button]');
-    if (!button) return;
-    const itemId = button.getAttribute('data-hint-button');
-    state.hints[itemId] = !state.hints[itemId];
-    saveState();
-    const text = stagesRoot.querySelector('[data-hint-text="' + CSS.escape(itemId) + '"]');
-    if (text) text.hidden = !state.hints[itemId];
-    button.setAttribute('aria-expanded', String(Boolean(state.hints[itemId])));
-    button.textContent = state.hints[itemId] ? 'Hide hint' : 'Show hint';
-  });
+    const submit = event.target.closest('#submit-crossword');
+    if (submit) {
+      if (!allCellsFilled()) return;
+      state.submitted = true;
+      saveState();
+      updateResult();
+      return;
+    }
 
-  document.getElementById('reset-progress').addEventListener('click', function () {
-    if (!window.confirm('Reset all saved answers and hint states in this browser?')) return;
-    state = { answers: {}, hints: {} };
-    saveState();
-    render();
+    const clueButton = event.target.closest('[data-clue-item]');
+    if (clueButton) {
+      const item = crossword.items.find(function (entry) {
+        return entry.id === clueButton.getAttribute('data-clue-item');
+      });
+      if (item) focusEntry(item);
+      return;
+    }
+
+    const hintButton = event.target.closest('[data-hint-button]');
+    if (hintButton) {
+      const itemId = hintButton.getAttribute('data-hint-button');
+      state.hints[itemId] = !state.hints[itemId];
+      saveState();
+      const text = stagesRoot.querySelector('[data-hint-text="' + CSS.escape(itemId) + '"]');
+      if (text) text.hidden = !state.hints[itemId];
+      hintButton.setAttribute('aria-expanded', String(Boolean(state.hints[itemId])));
+      hintButton.textContent = state.hints[itemId] ? 'Hide hint' : 'Show hint';
+    }
   });
 
   if (!storageAvailable) {
@@ -240,5 +404,6 @@
     storageNotice.textContent = 'Browser storage is unavailable, so progress may not persist after closing the page.';
   }
 
-  render();
+  renderStage();
+  updateSubmitAvailability();
 }());

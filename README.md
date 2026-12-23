@@ -4,7 +4,7 @@ A small static HTML, CSS, and vanilla JavaScript experience intended for GitHub 
 
 ## Preview locally
 
-Open `index.html` in a modern browser for the Christmas intro page. Select **Begin** to open `puzzles.html`, or open that file directly. The site uses relative paths (`./css/...`, `./js/...`, `./data/...`) so it works from a GitHub Pages project-repository URL as well as a root-domain URL. The intro uses a photo hosted by Unsplash.
+Open `index.html` in a modern browser for the Christmas intro page. Select **Begin** to open `puzzles.html`, or open that file directly. The site uses relative paths (`./css/...`, `./js/...`, `./data/...`) so it works from a GitHub Pages project-repository URL as well as a root-domain URL. The intro's present is drawn with CSS and does not require an external image.
 
 ## Edit the puzzle content
 
@@ -20,18 +20,18 @@ Each puzzle item uses this shape:
 - `answer` is the primary accepted answer. `acceptedAnswers` is optional and can contain accepted variants.
 - Use one `hint` string per item, or omit `hint` to have no hint button.
 - Matching ignores case, punctuation, spaces, and accents.
-- Crossword entries use `gridRow`, `gridCol`, and `gridDirection` to place answers in the visual grid. Row and column values are zero-based.
+- Crossword entries use `gridRow`, `gridCol`, and `gridDirection` to place answers in the visual grid. Row and column values are zero-based. Players enter letters in the grid, select a clue to focus its first square, and submit after filling every square.
 - Edit `giftReveal` and `revealHeading` for the final gift message.
 - The crossword currently contains 14 configured entries. Later stages still contain placeholder data until their content is supplied.
 
-Changing a puzzle's `id` or `storageKey` starts a fresh local progress record. To clear saved progress manually, use **Reset saved progress** on the page.
+Changing a puzzle's `id` or `storageKey` starts a fresh local progress record. Progress is saved under `christmas-puzzle-progress-v1` in this site's browser storage.
 
 ## Progress and privacy
 
-Answers and hint visibility are stored in the browser's `localStorage` on the current device and browser. They do not sync across devices. Answers are included in the static JavaScript content and can be inspected by anyone with access to the site, so this is not intended for secret or secure answer validation.
+Grid letters, submission status, and hint visibility are stored in the browser's `localStorage` on the current device and browser. They do not sync across devices. Answers are included in the static JavaScript content and can be inspected by anyone with access to the site, so this is not intended for secret or secure answer validation.
 
-Stages unlock in order when every answer in the preceding stage is correct. Hints do not affect completion. The final gift message appears after the final answer is correct.
+The current puzzle page displays only the crossword. Answers and hint visibility are saved locally; clues can be selected to focus their first square, and a submit button appears after every grid square has a letter. A submitted crossword outlines correct entries green and incorrect entries red.
 
 ## Publish with GitHub Pages
 
-In the repository's GitHub settings, open **Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save. GitHub will show the published URL in the Pages settings when deployment is ready. This repository did not have Pages enabled when the starter framework was added.
+GitHub Pages serves the `main` branch root at [https://rmsmith05.github.io/Puzzle/](https://rmsmith05.github.io/Puzzle/).
