@@ -160,26 +160,29 @@
   }
 
   function renderAudioClue(clue) {
-    let embedUrl;
-    try {
-      const parsedUrl = new URL(clue.src);
-      if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'embed.music.apple.com') {
-        throw new Error('Audio clue must use an Apple Music embed URL.');
-      }
-      embedUrl = parsedUrl.href;
-    } catch (error) {
-      return '<p class="notice">Audio clue "' + escapeHTML(clue.id || 'unnamed') + '" needs a valid Apple Music embed URL in data/puzzles.js.</p>';
+    const videoId = String(clue.videoId || '');
+    const startSeconds = Number(clue.startSeconds);
+    const endSeconds = Number(clue.endSeconds);
+    if (clue.provider !== 'youtube' || !/^[A-Za-z0-9_-]{11}$/.test(videoId) ||
+      !Number.isInteger(startSeconds) || startSeconds < 0 ||
+      !Number.isInteger(endSeconds) || endSeconds <= startSeconds) {
+      return '<p class="notice">Audio clue "' + escapeHTML(clue.id || 'unnamed') + '" needs a valid YouTube video ID and start/end times in data/puzzles.js.</p>';
     }
+    const embedUrl = new URL('https://www.youtube-nocookie.com/embed/' + videoId);
+    embedUrl.searchParams.set('start', String(startSeconds));
+    embedUrl.searchParams.set('end', String(endSeconds));
+    embedUrl.searchParams.set('playsinline', '1');
+    embedUrl.searchParams.set('rel', '0');
 
     return '<section class="audio-clue" id="' + escapeHTML(clue.id || '') + '">' +
       '<h2>' + escapeHTML(clue.title || 'Audio Clue') + '</h2>' +
       '<p>' + escapeHTML(clue.description || 'Listen to the following recording to solve this clue.') + '</p>' +
       '<iframe id="embedPlayer-' + escapeHTML(clue.id || 'audio-clue') + '"' +
-      ' height="175" width="100%" title="Media player"' +
+      ' height="175" width="100%" title="YouTube audio clue player"' +
       ' class="audio-clue-player"' +
       ' style="border:0; border-radius:12px; width:100%; height:175px; max-width:660px;"' +
-      ' sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"' +
-      ' allow="autoplay *; encrypted-media *; clipboard-write"' +
+      ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"' +
+      ' allowfullscreen' +
       ' src="' + escapeHTML(embedUrl) + '"></iframe>' +
       '</section>';
   }

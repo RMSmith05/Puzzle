@@ -18,7 +18,10 @@ window.PUZZLE_CONTENT = {
           id: 'country-roads-clue',
           title: 'Audio Clue',
           description: 'Listen to the following recording to solve this clue.',
-          src: 'https://embed.music.apple.com/us/album/take-me-home-country-roads-original-version/1617388064?i=1617388079&itscg=30200&itsct=music_box_player&ls=1&app=music&mttnsubad=1617388079&theme=auto'
+          provider: 'youtube',
+          videoId: '1vrEljMfXYo',
+          startSeconds: 20,
+          endSeconds: 36
         }
       ],
       items: [
