@@ -275,6 +275,135 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
 .stage-instructions-card { text-align: center; }
 .stage-instructions-card p { margin-bottom: 1.5rem; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; }
 
+.success-modal {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.success-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 56, 44, .78);
+  backdrop-filter: blur(5px);
+}
+.success-modal-card {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 2rem;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid #d7e5da;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+.success-modal-card h2 { margin: .8rem 0 .35rem; color: var(--evergreen-dark); }
+.success-modal-card p { margin: 0 0 1.25rem; color: var(--muted); }
+.success-check {
+  display: grid;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  place-items: center;
+  color: white;
+  background: #176444;
+  border: 8px solid #dff2e5;
+  border-radius: 50%;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.trivia-page { min-height: 100vh; }
+.trivia-shell { width: min(100% - 2rem, 900px); margin: 2rem auto 4rem; }
+.trivia-list { display: grid; gap: 1rem; }
+.trivia-card {
+  padding: clamp(1rem, 3vw, 1.35rem);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.trivia-card.is-correct { border-color: #24834d; background: #f1faf3; }
+.trivia-card.is-incorrect { border-color: #b8323f; background: #fff2f0; }
+.trivia-card-heading { display: grid; grid-template-columns: 1.7rem 1fr; gap: .7rem; align-items: start; margin-bottom: .85rem; }
+.trivia-card-heading label { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.05rem, 2.5vw, 1.25rem); line-height: 1.55; }
+.trivia-blank {
+  display: inline-block;
+  min-width: 7.5rem;
+  margin: 0 .25rem;
+  padding: 0 .4rem .12rem;
+  border-bottom: 3px solid #d59b43;
+  color: var(--evergreen-dark);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: .82em;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  letter-spacing: .08em;
+}
+.trivia-answer {
+  width: 100%;
+  min-height: 48px;
+  padding: .7rem .85rem;
+  border: 2px solid #c9d1ca;
+  border-radius: 8px;
+  color: var(--ink);
+  background: white;
+  font-size: 1rem;
+}
+.trivia-card.is-correct .trivia-answer { border-color: #24834d; background: #eff9f1; }
+.trivia-card.is-incorrect .trivia-answer { border-color: #b8323f; background: #fff0ef; }
+.trivia-submit-area { display: grid; justify-items: center; gap: .7rem; min-height: 7rem; padding-top: 1.5rem; }
+.trivia-feedback { margin: 0; min-height: 1.4em; font-weight: 700; text-align: center; }
+.trivia-feedback.is-complete { color: var(--success); }
+.trivia-feedback.has-errors { color: var(--error); }
+
+.final-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(212, 173, 99, .22), transparent 22rem),
+    radial-gradient(circle at 85% 85%, rgba(156, 51, 64, .18), transparent 24rem),
+    #123d31;
+}
+.final-shell { width: min(100% - 2rem, 780px); min-height: 100vh; margin: auto; display: grid; place-items: center; padding: 2rem 0; }
+.riddle-card { width: 100%; padding: clamp(1.25rem, 4vw, 2.5rem); color: var(--ink); background: var(--paper); border-radius: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, .28); text-align: center; }
+.riddle-card .eyebrow { color: var(--cranberry); }
+.riddle-card blockquote { margin: 1rem 0 1.5rem; color: var(--evergreen-dark); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.5rem, 5vw, 2.35rem); font-weight: 700; line-height: 1.35; }
+.riddle-reveals { display: grid; gap: .55rem; margin: 0 0 1.5rem; }
+.riddle-reveal {
+  min-height: 44px;
+  display: grid;
+  align-items: center;
+  padding: .65rem .8rem;
+  opacity: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  transform: translateY(10px);
+  transition: opacity .8s ease, transform .8s ease, background .8s ease, border-color .8s ease;
+}
+.riddle-reveal.is-visible {
+  opacity: 1;
+  border-color: #e4c889;
+  background: #fbf3df;
+  transform: translateY(0);
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(116, 91, 43, .12);
+}
+.final-form { display: grid; gap: .7rem; width: min(100%, 430px); margin: 0 auto; }
+.final-form label { color: var(--evergreen-dark); font-weight: 700; }
+.final-form input { min-height: 48px; padding: .7rem .85rem; border: 2px solid #c9d1ca; border-radius: 8px; text-align: center; }
+.final-form input[aria-invalid="true"] { border-color: var(--error); background: #fff0ef; }
+.gift-reveal-screen { position: relative; width: 100%; min-height: calc(100vh - 4rem); display: grid; place-items: center; align-content: center; color: white; text-align: center; }
+.gift-reveal-screen[hidden] { display: none; }
+.gift-reveal-screen h1 { margin: .5rem 0 1.4rem; font-size: clamp(3rem, 10vw, 6.5rem); text-shadow: 0 5px 24px rgba(0, 0, 0, .3); }
+.gift-reveal-screen .eyebrow { color: #e4c889; }
+.reveal-check { display: grid; width: clamp(110px, 20vw, 150px); height: clamp(110px, 20vw, 150px); place-items: center; color: white; background: #176444; border: 12px solid #dff2e5; border-radius: 50%; font-size: clamp(4rem, 10vw, 7rem); box-shadow: 0 18px 50px rgba(0, 0, 0, .28); }
+.gift-confetti { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, #e4c889 0 4px, transparent 5px), radial-gradient(circle, #fff 0 3px, transparent 4px), radial-gradient(circle, #c84b58 0 4px, transparent 5px); background-size: 70px 70px, 90px 90px, 110px 110px; background-position: 0 0, 20px 30px, 50px 10px; animation: confetti-fall 8s linear infinite; }
+@keyframes confetti-fall { from { background-position: 0 -200px, 20px -150px, 50px -240px; } to { background-position: 0 200px, 20px 250px, 50px 220px; } }
+
 @media (max-width: 620px) {
   .header-inner { padding: 2.4rem 1rem 2.2rem; }
   .page-shell { width: min(100% - 1rem, 880px); margin-top: 1rem; }

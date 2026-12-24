@@ -159,39 +159,6 @@
       '<ol class="clue-list">' + entries.map(renderClue).join('') + '</ol></section>';
   }
 
-  function renderAudioClue(clue) {
-    const videoId = String(clue.videoId || '');
-    const startSeconds = Number(clue.startSeconds);
-    const endSeconds = Number(clue.endSeconds);
-    if (clue.provider !== 'youtube' || !/^[A-Za-z0-9_-]{11}$/.test(videoId) ||
-      !Number.isInteger(startSeconds) || startSeconds < 0 ||
-      !Number.isInteger(endSeconds) || endSeconds <= startSeconds) {
-      return '<p class="notice">Audio clue "' + escapeHTML(clue.id || 'unnamed') + '" needs a valid YouTube video ID and start/end times in data/puzzles.js.</p>';
-    }
-    const embedUrl = new URL('https://www.youtube-nocookie.com/embed/' + videoId);
-    embedUrl.searchParams.set('start', String(startSeconds));
-    embedUrl.searchParams.set('end', String(endSeconds));
-    embedUrl.searchParams.set('playsinline', '1');
-    embedUrl.searchParams.set('rel', '0');
-
-    return '<section class="audio-clue" id="' + escapeHTML(clue.id || '') + '">' +
-      '<h2>' + escapeHTML(clue.title || 'Audio Clue') + '</h2>' +
-      '<p>' + escapeHTML(clue.description || 'Listen to the following recording to solve this clue.') + '</p>' +
-      '<iframe id="embedPlayer-' + escapeHTML(clue.id || 'audio-clue') + '"' +
-      ' height="175" width="100%" title="YouTube audio clue player"' +
-      ' class="audio-clue-player"' +
-      ' style="border:0; border-radius:12px; width:100%; height:175px; max-width:660px;"' +
-      ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"' +
-      ' allowfullscreen' +
-      ' src="' + escapeHTML(embedUrl) + '"></iframe>' +
-      '</section>';
-  }
-
-  function renderAudioClues(clues) {
-    if (!Array.isArray(clues)) return '';
-    return clues.map(renderAudioClue).join('');
-  }
-
   function renderCell(cell) {
     if (!cell) return '<span class="crossword-block" aria-hidden="true"></span>';
 
@@ -236,7 +203,6 @@
       '<div class="crossword-layout">' +
       renderCrosswordGrid() +
       '<div class="clue-panel" aria-label="Crossword clues">' +
-      renderAudioClues(crossword.audioClues) +
       renderClues('across') + renderClues('down') +
       '</div></div>' +
       '<div class="crossword-submit-area">' +
@@ -337,6 +303,25 @@
     updateResult();
   }
 
+  function showSuccessModal() {
+    if (document.querySelector('.success-modal')) return;
+    const modal = document.createElement('div');
+    modal.className = 'success-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'crossword-success-title');
+    modal.innerHTML =
+      '<div class="success-modal-backdrop"></div>' +
+      '<div class="success-modal-card">' +
+      '<div class="success-check" aria-hidden="true">✓</div>' +
+      '<h2 id="crossword-success-title">Crossword complete!</h2>' +
+      '<p>Every answer is correct.</p>' +
+      '<a class="begin-link" href="./stage3-instructions.html">Continue to Stage 3</a>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.querySelector('.begin-link').focus();
+  }
+
   stagesRoot.addEventListener('focusin', function (event) {
     const input = event.target.closest('[data-grid-input]');
     if (!input) return;
@@ -409,6 +394,9 @@
       state.submitted = true;
       saveState();
       updateResult();
+      if (crossword.items.every(isCorrect)) {
+        showSuccessModal();
+      }
       return;
     }
 

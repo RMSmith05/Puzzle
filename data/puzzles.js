@@ -13,17 +13,6 @@ window.PUZZLE_CONTENT = {
       description: 'Fill in the crossword answers. Correct entries will appear in the grid.',
       gridRows: 18,
       gridCols: 16,
-      audioClues: [
-        {
-          id: 'country-roads-clue',
-          title: 'Audio Clue',
-          description: 'Listen to the following recording to solve this clue.',
-          provider: 'youtube',
-          videoId: '1vrEljMfXYo',
-          startSeconds: 20,
-          endSeconds: 36
-        }
-      ],
       items: [
         { id: 'crossword-01', number: 1, prompt: 'Famous actor, John ______, famously known as Uncle Buck, in this movie about an irresponsible uncle stepping in to babysit his niece and nephew', answer: 'CANDY', gridRow: 2, gridCol: 3, gridDirection: 'down' },
         { id: 'crossword-02', number: 2, prompt: 'Mauna Kea, Everest, and Kangchenjunga are some of the tallest ___________ in the world', answer: 'MOUNTAINS', gridRow: 17, gridCol: 7, gridDirection: 'across' },
@@ -63,25 +52,23 @@ window.PUZZLE_CONTENT = {
       id: 'trivia',
       type: 'trivia',
       title: 'Questions',
-      description: 'Replace each placeholder with your question and answer.',
+      description: 'Answer each question.',
       items: [
-        { id: 'trivia-01', number: 1, prompt: 'Placeholder question 01 — replace with your question.', answer: 'ANSWER01', hint: 'Placeholder hint 01 — replace with your hint.' },
-        { id: 'trivia-02', number: 2, prompt: 'Placeholder question 02 — replace with your question.', answer: 'ANSWER02', hint: 'Placeholder hint 02 — replace with your hint.' },
-        { id: 'trivia-03', number: 3, prompt: 'Placeholder question 03 — replace with your question.', answer: 'ANSWER03', hint: 'Placeholder hint 03 — replace with your hint.' },
-        { id: 'trivia-04', number: 4, prompt: 'Placeholder question 04 — replace with your question.', answer: 'ANSWER04', hint: 'Placeholder hint 04 — replace with your hint.' },
-        { id: 'trivia-05', number: 5, prompt: 'Placeholder question 05 — replace with your question.', answer: 'ANSWER05', hint: 'Placeholder hint 05 — replace with your hint.' },
-        { id: 'trivia-06', number: 6, prompt: 'Placeholder question 06 — replace with your question.', answer: 'ANSWER06', hint: 'Placeholder hint 06 — replace with your hint.' },
-        { id: 'trivia-07', number: 7, prompt: 'Placeholder question 07 — replace with your question.', answer: 'ANSWER07', hint: 'Placeholder hint 07 — replace with your hint.' },
-        { id: 'trivia-08', number: 8, prompt: 'Placeholder question 08 — replace with your question.', answer: 'ANSWER08', hint: 'Placeholder hint 08 — replace with your hint.' }
+        { id: 'trivia-01', number: 1, prompt: 'Famously EMINEM’s hometown, this 8 mile road can be found in which US city?', answer: 'Detroit', blankText: 'EMINEM', acceptedAnswers: ['Detroit'] },
+        { id: 'trivia-02', number: 2, prompt: 'The lead actor in the emotionally filled drama about a WEST VIRGINIA college football team’s rebuild following a devastating plane crash.', answer: 'Matthew McConaughey', blankText: 'WEST VIRGINIA', acceptedAnswers: ['Matthew McConaughey'] },
+        { id: 'trivia-03', number: 3, prompt: 'The 2000 St. Louis Rams, led by that year’s MVP, took down this “MUSIC CITY Miracle” NFL team in Super Bowl XXXIV, the game which famously ended “1 yard short”', answer: 'Tennessee Titans', blankText: 'MVP', acceptedAnswers: ['Tennessee Titans', 'Titans'] },
+        { id: 'trivia-04', number: 4, prompt: 'What vehicle does the popular DALMATIAN on the TV show Paw Patrol operate?', answer: 'Fire truck', blankText: 'DALMATIAN', acceptedAnswers: ['Fire truck', 'Firetruck'] },
+        { id: 'trivia-05', number: 5, prompt: 'Well known LAWYER and justice Thoroughgood, or Thurgood, most famously led the legal defense on this 1954 Supreme Court case.', answer: 'Brown v Board of Education', blankText: 'LAWYER', acceptedAnswers: ['Brown v Board of Education', 'Brown vs Board of Education', 'Brown v. Board of Education'] },
+        { id: 'trivia-06', number: 6, prompt: 'What was the primary occupation of Jason Segel’s character in HOW I MET YOUR MOTHER?', answer: 'Lawyer/Judge', blankText: 'HOW I MET YOUR MOTHER', acceptedAnswers: ['Lawyer', 'Judge', 'Lawyer/Judge', 'Lawyer Judge'] }
       ]
     },
     {
       id: 'final',
       type: 'final',
       title: 'Final reveal',
-      description: 'Replace this placeholder with your connecting clue or riddle.',
+      description: 'Solve the final riddle.',
       items: [
-        { id: 'final-answer', number: 1, prompt: 'Placeholder final clue — replace with your clue.', answer: 'FINAL', hint: 'Placeholder hint — replace with your hint.' }
+        { id: 'final-answer', number: 1, prompt: 'The object of this riddle can be found in the subject of the questions', answer: 'Marshall', acceptedAnswers: ['Marshall'] }
       ]
     }
   ]

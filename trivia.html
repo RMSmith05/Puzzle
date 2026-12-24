@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a3a">
+  <title>Stage 3 Trivia</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./data/puzzles.js" defer></script>
+  <script src="./js/trivia.js" defer></script>
+</head>
+<body class="trivia-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Stage 3</p>
+      <h1>Questions</h1>
+      <p class="intro">Answer every question, then submit.</p>
+    </div>
+  </header>
+  <main class="trivia-shell">
+    <div id="trivia-list" class="trivia-list"></div>
+    <div class="trivia-submit-area">
+      <button id="submit-trivia" class="submit-button" type="button" hidden>Submit answers</button>
+      <p id="trivia-feedback" class="trivia-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+</body>
+</html>

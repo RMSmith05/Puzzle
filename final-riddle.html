@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a3a">
+  <title>Final Riddle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/finale.js" defer></script>
+</head>
+<body class="final-page">
+  <main class="final-shell">
+    <section id="riddle-view" class="riddle-card">
+      <p class="eyebrow">The final riddle</p>
+      <blockquote>"The object of this riddle can be found in the subject of the questions"</blockquote>
+
+      <div class="riddle-reveals" aria-label="The subjects of the trivia questions">
+        <span class="riddle-reveal">EMINEM</span>
+        <span class="riddle-reveal">WEST VIRGINIA college football team</span>
+        <span class="riddle-reveal">2000 St. Louis Rams and that year’s MVP</span>
+        <span class="riddle-reveal">DALMATIAN and Paw Patrol</span>
+        <span class="riddle-reveal">Thoroughgood, or Thurgood</span>
+        <span class="riddle-reveal">Jason Segel’s character in HOW I MET YOUR MOTHER</span>
+      </div>
+
+      <form id="final-form" class="final-form" autocomplete="off">
+        <label for="final-answer">One word answer</label>
+        <input id="final-answer" name="answer" type="text" maxlength="40" autocomplete="off">
+        <button class="submit-button" type="submit">Submit answer</button>
+      </form>
+      <p id="final-feedback" class="trivia-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="gift-reveal" class="gift-reveal-screen" hidden>
+      <div class="gift-confetti" aria-hidden="true"></div>
+      <p class="eyebrow">Your gift is</p>
+      <h1>Marshall's Gift Card</h1>
+      <div class="reveal-check" aria-hidden="true">✓</div>
+    </section>
+  </main>
+</body>
+</html>
