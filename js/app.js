@@ -174,12 +174,13 @@
     return '<section class="audio-clue" id="' + escapeHTML(clue.id || '') + '">' +
       '<h2>' + escapeHTML(clue.title || 'Audio Clue') + '</h2>' +
       '<p>' + escapeHTML(clue.description || 'Listen to the following recording to solve this clue.') + '</p>' +
-      '<iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"' +
-      ' height="175" class="audio-clue-player"' +
+      '<iframe id="embedPlayer-' + escapeHTML(clue.id || 'audio-clue') + '"' +
+      ' height="175" width="100%" title="Media player"' +
+      ' class="audio-clue-player"' +
+      ' style="border:0; border-radius:12px; width:100%; height:175px; max-width:660px;"' +
       ' sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"' +
-      ' src="' + escapeHTML(embedUrl) + '"' +
-      ' title="' + escapeHTML(clue.title || 'Audio Clue') + '"' +
-      ' frameborder="0"></iframe>' +
+      ' allow="autoplay *; encrypted-media *; clipboard-write"' +
+      ' src="' + escapeHTML(embedUrl) + '"></iframe>' +
       '</section>';
   }
 
