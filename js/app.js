@@ -159,6 +159,35 @@
       '<ol class="clue-list">' + entries.map(renderClue).join('') + '</ol></section>';
   }
 
+  function renderAudioClue(clue) {
+    let embedUrl;
+    try {
+      const parsedUrl = new URL(clue.src);
+      if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'embed.music.apple.com') {
+        throw new Error('Audio clue must use an Apple Music embed URL.');
+      }
+      embedUrl = parsedUrl.href;
+    } catch (error) {
+      return '<p class="notice">Audio clue "' + escapeHTML(clue.id || 'unnamed') + '" needs a valid Apple Music embed URL in data/puzzles.js.</p>';
+    }
+
+    return '<section class="audio-clue" id="' + escapeHTML(clue.id || '') + '">' +
+      '<h2>' + escapeHTML(clue.title || 'Audio Clue') + '</h2>' +
+      '<p>' + escapeHTML(clue.description || 'Listen to the following recording to solve this clue.') + '</p>' +
+      '<iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"' +
+      ' height="175" class="audio-clue-player"' +
+      ' sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"' +
+      ' src="' + escapeHTML(embedUrl) + '"' +
+      ' title="' + escapeHTML(clue.title || 'Audio Clue') + '"' +
+      ' frameborder="0"></iframe>' +
+      '</section>';
+  }
+
+  function renderAudioClues(clues) {
+    if (!Array.isArray(clues)) return '';
+    return clues.map(renderAudioClue).join('');
+  }
+
   function renderCell(cell) {
     if (!cell) return '<span class="crossword-block" aria-hidden="true"></span>';
 
@@ -203,6 +232,7 @@
       '<div class="crossword-layout">' +
       renderCrosswordGrid() +
       '<div class="clue-panel" aria-label="Crossword clues">' +
+      renderAudioClues(crossword.audioClues) +
       renderClues('across') + renderClues('down') +
       '</div></div>' +
       '<div class="crossword-submit-area">' +

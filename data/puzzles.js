@@ -13,6 +13,14 @@ window.PUZZLE_CONTENT = {
       description: 'Fill in the crossword answers. Correct entries will appear in the grid.',
       gridRows: 18,
       gridCols: 16,
+      audioClues: [
+        {
+          id: 'country-roads-clue',
+          title: 'Audio Clue',
+          description: 'Listen to the following recording to solve this clue.',
+          src: 'https://embed.music.apple.com/us/song/take-me-home-country-roads/1440840383'
+        }
+      ],
       items: [
         { id: 'crossword-01', number: 1, prompt: 'Famous actor, John ______, famously known as Uncle Buck, in this movie about an irresponsible uncle stepping in to babysit his niece and nephew', answer: 'CANDY', gridRow: 2, gridCol: 3, gridDirection: 'down' },
         { id: 'crossword-02', number: 2, prompt: 'Mauna Kea, Everest, and Kangchenjunga are some of the tallest ___________ in the world', answer: 'MOUNTAINS', gridRow: 17, gridCol: 7, gridDirection: 'across' },

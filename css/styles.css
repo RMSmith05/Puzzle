@@ -93,6 +93,10 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
 .crossword-input.is-correct { border: 2px solid #24834d; background: #eff9f1; }
 .crossword-input.is-incorrect { border: 2px solid #b8323f; background: #fff0ef; }
 .clue-panel { display: grid; gap: 1.1rem; }
+.audio-clue { min-width: 0; padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.audio-clue h2 { margin: 0 0 .4rem; color: var(--evergreen-dark); font-size: 1.2rem; }
+.audio-clue p { margin: 0 0 .8rem; color: var(--muted); line-height: 1.5; }
+.audio-clue-player { display: block; width: 100%; max-width: 660px; height: 175px; overflow: hidden; border: 0; border-radius: 12px; }
 .clue-direction { padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
 .clue-direction h3 { margin: 0 0 .7rem; color: var(--evergreen-dark); font-size: 1.2rem; }
 .clue-list { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }

@@ -21,6 +21,7 @@ Each puzzle item uses this shape:
 - Use one `hint` string per item, or omit `hint` to have no hint button.
 - Matching ignores case, punctuation, spaces, and accents.
 - Crossword entries use `gridRow`, `gridCol`, and `gridDirection` to place answers in the visual grid. Row and column values are zero-based. Players enter letters in the grid, select a clue to focus its first square, and submit after filling every square.
+- Optional crossword audio embeds are configured in that stage's `audioClues` array in `data/puzzles.js`. Set each clue's `id`, `title`, `description`, and Apple Music embed `src`; the player stays inline and scales to the available width.
 - Edit `giftReveal` and `revealHeading` for the final gift message.
 - The crossword currently contains 14 configured entries. Later stages still contain placeholder data until their content is supplied.
 
