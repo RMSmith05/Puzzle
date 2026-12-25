@@ -274,6 +274,17 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
 .journey-intro-card .begin-link { margin-top: .35rem; }
 .stage-instructions-card { text-align: center; }
 .stage-instructions-card p { margin-bottom: 1.5rem; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; }
+.stage2-instructions-shell { max-width: 900px; }
+.stage2-instructions-card { padding: clamp(1rem, 4vw, 2.5rem); }
+.stage2-instructions-card .stage2-lead { margin-bottom: 1.5rem; color: var(--evergreen-dark); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.55; }
+.stage2-rounds { display: grid; gap: .8rem; margin: 0; padding: 0; list-style: none; counter-reset: stage2-round; }
+.stage2-rounds li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .8rem; align-items: start; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.stage2-round-number { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; color: white; background: var(--evergreen); border-radius: 50%; font-weight: 800; }
+.stage2-rounds h2, .stage2-example h2 { margin: 0 0 .35rem; color: var(--evergreen-dark); font-size: 1.2rem; }
+.stage2-rounds p, .stage2-example p { margin: 0; color: var(--muted); line-height: 1.6; }
+.stage2-timer { padding: .35rem .65rem; color: var(--evergreen); background: #edf4ef; border-radius: 99px; font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.stage2-example { margin-top: 1.25rem; padding: 1rem 1.1rem; background: #fbf3df; border-left: 4px solid #d59b43; border-radius: 8px; }
+.stage2-reminder { margin: 1.2rem 0 0 !important; color: var(--evergreen) !important; font-weight: 700; text-align: center; }
 
 .success-modal {
   position: fixed;
@@ -417,6 +428,8 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
   .crossword-shell { width: min(100% - 1rem, 660px); margin-top: 1rem; }
   .crossword-layout { grid-template-columns: 1fr; }
   .crossword-grid { max-width: 560px; }
+  .stage2-rounds li { grid-template-columns: 2.2rem minmax(0, 1fr); gap: .65rem; }
+  .stage2-timer { grid-column: 2; justify-self: start; }
 }
 
 @media (min-width: 621px) and (max-width: 940px) {
