@@ -298,7 +298,7 @@
 
   function focusEntry(item) {
     setActiveEntry(item.id);
-    setMobileView('board');
+    setMobileClues(false);
     const start = cellInputs.get(cellKey(item.gridRow, item.gridCol));
     focusWithoutScroll(start);
   }
