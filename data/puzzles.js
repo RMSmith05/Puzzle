@@ -25,7 +25,7 @@ window.PUZZLE_CONTENT = {
         { id: 'crossword-09', number: 9, prompt: 'A formal request to a higher authority', answer: 'APPEAL', hint: 'What a banana is covered in', gridRow: 1, gridCol: 6, gridDirection: 'down' },
         { id: 'crossword-10', number: 10, prompt: 'Batman’s sidekick', answer: 'ROBIN', gridRow: 0, gridCol: 9, gridDirection: 'down' },
         { id: 'crossword-11', number: 11, prompt: '“You’ll shoot your eye out!” — A Christmas _______', answer: 'STORY', gridRow: 2, gridCol: 11, gridDirection: 'down' },
-        { id: 'crossword-12', number: 12, prompt: 'A formal court session before a judge or to resolve specific legal or factual questions', answer: 'HEARING', gridRow: 15, gridCol: 0, gridDirection: 'across' },
+        { id: 'crossword-12', number: 12, prompt: 'A formal court session before a judge or to resolve specific legal or factual questions', answer: 'HEARING', hint: 'Also one of the five senses', gridRow: 15, gridCol: 0, gridDirection: 'across' },
         { id: 'crossword-13', number: 13, prompt: 'A person who creates art or practices the arts using conscious skill and creative imagination', answer: 'ARTIST', gridRow: 4, gridCol: 8, gridDirection: 'down' },
         { id: 'crossword-14', number: 14, prompt: 'Famous street in NY, nicknamed “The Great White Way”', answer: 'BROADWAY', gridRow: 0, gridCol: 8, gridDirection: 'across' }
       ]
