@@ -31,21 +31,17 @@ window.PUZZLE_CONTENT = {
       ]
     },
     {
-      id: 'anagrams',
-      type: 'anagrams',
-      title: 'Anagrams',
-      description: 'Replace each placeholder with an anagram prompt and its answer.',
+      id: 'picture-challenge',
+      type: 'picture-challenge',
+      title: 'Picture Challenge',
+      description: 'Solve six picture clues across up to four rounds.',
       items: [
-        { id: 'anagram-01', number: 1, prompt: 'Placeholder anagram 01 — replace with your prompt.', answer: 'ANAGRAM01', hint: 'Placeholder hint 01 — replace with your hint.' },
-        { id: 'anagram-02', number: 2, prompt: 'Placeholder anagram 02 — replace with your prompt.', answer: 'ANAGRAM02', hint: 'Placeholder hint 02 — replace with your hint.' },
-        { id: 'anagram-03', number: 3, prompt: 'Placeholder anagram 03 — replace with your prompt.', answer: 'ANAGRAM03', hint: 'Placeholder hint 03 — replace with your hint.' },
-        { id: 'anagram-04', number: 4, prompt: 'Placeholder anagram 04 — replace with your prompt.', answer: 'ANAGRAM04', hint: 'Placeholder hint 04 — replace with your hint.' },
-        { id: 'anagram-05', number: 5, prompt: 'Placeholder anagram 05 — replace with your prompt.', answer: 'ANAGRAM05', hint: 'Placeholder hint 05 — replace with your hint.' },
-        { id: 'anagram-06', number: 6, prompt: 'Placeholder anagram 06 — replace with your prompt.', answer: 'ANAGRAM06', hint: 'Placeholder hint 06 — replace with your hint.' },
-        { id: 'anagram-07', number: 7, prompt: 'Placeholder anagram 07 — replace with your prompt.', answer: 'ANAGRAM07', hint: 'Placeholder hint 07 — replace with your hint.' },
-        { id: 'anagram-08', number: 8, prompt: 'Placeholder anagram 08 — replace with your prompt.', answer: 'ANAGRAM08', hint: 'Placeholder hint 08 — replace with your hint.' },
-        { id: 'anagram-09', number: 9, prompt: 'Placeholder anagram 09 — replace with your prompt.', answer: 'ANAGRAM09', hint: 'Placeholder hint 09 — replace with your hint.' },
-        { id: 'anagram-10', number: 10, prompt: 'Placeholder anagram 10 — replace with your prompt.', answer: 'ANAGRAM10', hint: 'Placeholder hint 10 — replace with your hint.' }
+        { id: 'picture-01', number: 1, answer: 'Eminem', acceptedAnswers: ['Eminem'], imageRound1: './Puzzle-Images/Clue1-a.png', imageRound2: './Puzzle-Images/Clue1-b.png' },
+        { id: 'picture-02', number: 2, answer: 'West Virginia', acceptedAnswers: ['West Virginia'], imageRound1: './Puzzle-Images/Clue2-a.png', imageRound2: './Puzzle-Images/Clue2-b.png' },
+        { id: 'picture-03', number: 3, answer: 'Music City', acceptedAnswers: ['Music City'], imageRound1: './Puzzle-Images/Clue3-a.png', secondHint: 'The primary nickname for this Tennessee city.' },
+        { id: 'picture-04', number: 4, answer: 'Dalmatian', acceptedAnswers: ['Dalmatian'], imageRound1: './Puzzle-Images/Clue4-a.png', imageRound2: './Puzzle-Images/Clue4-b.png' },
+        { id: 'picture-05', number: 5, answer: 'Lawyer', acceptedAnswers: ['Lawyer', 'Justice', 'Judge'], imageRound1: './Puzzle-Images/Clue5-a.png', imageRound2: './Puzzle-Images/Clue5-b.png' },
+        { id: 'picture-06', number: 6, answer: 'HIMYM', acceptedAnswers: ['HIMYM', 'How I Met Your Mother'], imageRound1: './Puzzle-Images/Clue6-a.png', imageRound2: './Puzzle-Images/Clue6-b.png' }
       ]
     },
     {
