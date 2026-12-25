@@ -20,14 +20,21 @@
 
   <main class="journey-intro-shell stage2-instructions-shell">
     <article class="journey-intro-card stage2-instructions-card">
-      <p class="stage2-lead">You’ll go through the puzzles one at a time. First, work through all six in Round 1: after each answer is correct or its timer runs out, you’ll move to the next puzzle. When the round is over, you’ll repeat that process in Round 2 with only the puzzles still unsolved, then Round 3, and finally the untimed Round 4 if needed.</p>
+      <h2 class="stage2-rules-heading">The rules</h2>
+      <ul class="stage2-rules">
+        <li>There are six words, objects, or phrases to solve.</li>
+        <li>You’ll see one puzzle at a time, in the same order each round.</li>
+        <li>You can make as many guesses as you like while a puzzle is active.</li>
+        <li>Rounds 1–3 give you 15 seconds per puzzle to observe and guess. When you solve it or time runs out, you move on.</li>
+        <li>Each of Rounds 2 and 3 keeps the clues from the previous round and adds one more clue. Round 4, if needed, keeps all the clues but has no timer.</li>
+      </ul>
 
       <ol class="stage2-rounds">
         <li>
           <span class="stage2-round-number">1</span>
           <div>
             <h2>Picture guess</h2>
-            <p>See the first picture for the current puzzle and enter a guess within 15 seconds. A correct answer lights up green. A wrong answer lights up red and is added to that puzzle’s visible guess list. Then you’ll move to the next puzzle, until you’ve gone through all six.</p>
+            <p>Start with the first picture. Wrong guesses light up red and are added to that puzzle’s visible guess list; correct answers light up green. Continue puzzle by puzzle until you’ve seen all six.</p>
           </div>
           <span class="stage2-timer">15 seconds</span>
         </li>
@@ -35,7 +42,7 @@
           <span class="stage2-round-number">2</span>
           <div>
             <h2>One more clue</h2>
-            <p>After Round 1, revisit only the unsolved puzzles, one at a time. Each gets its original picture again, plus a new clue picture. Puzzle 3 gets a hint or riddle instead of a second picture. Your earlier wrong guesses stay visible.</p>
+            <p>After Round 1, revisit only unsolved puzzles, one at a time. Each gets its original picture plus a new clue picture. Puzzle 3 gets a hint or riddle instead of a second picture. Earlier wrong guesses remain visible.</p>
           </div>
           <span class="stage2-timer">15 seconds</span>
         </li>
@@ -43,7 +50,7 @@
           <span class="stage2-round-number">3</span>
           <div>
             <h2>Scrambled answer</h2>
-            <p>After Round 2, any puzzles still unsolved return one at a time with the clues revealed so far and a scrambled version of the answer. Unscramble it and enter your guess before the timer ends.</p>
+            <p>After Round 2, any puzzles still unsolved return one at a time with the clues so far and a scrambled version of the answer. Unscramble it and enter your guess before time runs out.</p>
           </div>
           <span class="stage2-timer">15 seconds</span>
         </li>
@@ -56,11 +63,6 @@
           <span class="stage2-timer">No timer</span>
         </li>
       </ol>
-
-      <section class="stage2-example" aria-labelledby="stage2-example-heading">
-        <h2 id="stage2-example-heading">Example</h2>
-        <p>Imagine a picture shows a familiar object. Type your best guess and submit it. If it’s wrong, it turns red and that guess is listed so you can avoid repeating it. If it’s right, it turns green and that puzzle is complete.</p>
-      </section>
 
       <p class="stage2-reminder">Solved puzzles are finished; only unsolved puzzles come back in later rounds.</p>
     </article>

@@ -276,7 +276,8 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
 .stage-instructions-card p { margin-bottom: 1.5rem; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; }
 .stage2-instructions-shell { max-width: 900px; }
 .stage2-instructions-card { padding: clamp(1rem, 4vw, 2.5rem); }
-.stage2-instructions-card .stage2-lead { margin-bottom: 1.5rem; color: var(--evergreen-dark); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.55; }
+.stage2-rules-heading { margin: 0 0 .75rem; color: var(--evergreen-dark); font-size: 1.45rem; }
+.stage2-rules { display: grid; gap: .55rem; margin: 0 0 1.5rem; padding: 1rem 1.2rem 1rem 2.5rem; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; line-height: 1.55; text-align: left; }
 .stage2-rounds { display: grid; gap: .8rem; margin: 0; padding: 0; list-style: none; counter-reset: stage2-round; }
 .stage2-rounds li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .8rem; align-items: start; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .stage2-round-number { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; color: white; background: var(--evergreen); border-radius: 50%; font-weight: 800; }
