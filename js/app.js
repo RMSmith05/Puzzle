@@ -200,9 +200,13 @@
   function renderStage() {
     const html = '<section class="crossword-stage" aria-labelledby="crossword-heading">' +
       '<h2 id="crossword-heading" class="visually-hidden">Crossword puzzle</h2>' +
+      '<div class="crossword-mobile-tabs" role="tablist" aria-label="Crossword sections">' +
+      '<button class="crossword-view-tab is-selected" type="button" role="tab" aria-selected="true" data-crossword-view="board">Crossword</button>' +
+      '<button class="crossword-view-tab" type="button" role="tab" aria-selected="false" data-crossword-view="clues">Clues</button>' +
+      '</div>' +
       '<div class="crossword-layout">' +
-      renderCrosswordGrid() +
-      '<div class="clue-panel" aria-label="Crossword clues">' +
+      '<div class="crossword-board-panel" role="tabpanel" aria-label="Crossword board">' + renderCrosswordGrid() + '</div>' +
+      '<div class="clue-panel" role="tabpanel" aria-label="Crossword clues">' +
       renderClues('across') + renderClues('down') +
       '</div></div>' +
       '<div class="crossword-submit-area">' +
@@ -279,8 +283,21 @@
     });
   }
 
+  function setMobileView(view) {
+    const layout = stagesRoot.querySelector('.crossword-layout');
+    if (!layout) return;
+    layout.classList.toggle('show-clues', view === 'clues');
+    stagesRoot.querySelectorAll('[data-crossword-view]').forEach(function (button) {
+      const selected = button.getAttribute('data-crossword-view') === view;
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+  }
+
   function focusEntry(item) {
     setActiveEntry(item.id);
+    setMobileView('board');
     const start = cellInputs.get(cellKey(item.gridRow, item.gridCol));
     if (start) start.focus();
   }
@@ -388,6 +405,12 @@
   });
 
   stagesRoot.addEventListener('click', function (event) {
+    const viewButton = event.target.closest('[data-crossword-view]');
+    if (viewButton) {
+      setMobileView(viewButton.getAttribute('data-crossword-view'));
+      return;
+    }
+
     const submit = event.target.closest('#submit-crossword');
     if (submit) {
       if (!allCellsFilled()) return;
