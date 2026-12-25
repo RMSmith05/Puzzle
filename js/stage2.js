@@ -103,13 +103,16 @@
     const images = [];
     if (item.imageRound1) images.push('<img src="' + escapeHTML(item.imageRound1) + '" alt="Picture clue for puzzle ' + item.number + '">');
     if (round >= 2 && item.imageRound2) images.push('<img src="' + escapeHTML(item.imageRound2) + '" alt="Additional picture clue for puzzle ' + item.number + '">');
+    const crosswordAnswers = Array.isArray(item.crosswordAnswers) && item.crosswordAnswers.length
+      ? '<div class="stage2-crossword-hints"><h2>Crossword answers</h2><ul>' + item.crosswordAnswers.map(function (answer) { return '<li>' + escapeHTML(answer) + '</li>'; }).join('') + '</ul></div>'
+      : '';
     const hint = round >= 2 && item.secondHint ? '<p class="stage2-text-hint">' + escapeHTML(item.secondHint) + '</p>' : '';
     const scramble = round >= 3 ? '<p class="stage2-scramble-label">Unscramble this:</p><p class="stage2-scramble">' + escapeHTML(makeScramble(item)) + '</p>' : '';
     const timed = round <= 3;
     card.innerHTML =
       '<div class="stage2-puzzle-top"><span class="item-number">' + item.number + '</span><span>Puzzle ' + item.number + ' of 6</span>' +
       (timed ? '<span class="stage2-countdown" id="stage2-countdown">' + remaining + 's</span>' : '<span class="stage2-countdown untimed">No timer</span>') + '</div>' +
-      '<div class="stage2-images">' + images.join('') + '</div>' + hint + scramble +
+      '<div class="stage2-images">' + images.join('') + '</div>' + crosswordAnswers + hint + scramble +
       '<form id="stage2-answer-form" class="stage2-answer-form" autocomplete="off">' +
       '<label for="stage2-answer">Your answer</label><div class="stage2-answer-row"><input id="stage2-answer" type="text" autocomplete="off" required><button class="submit-button" type="submit">Guess</button></div></form>' +
       '<p id="stage2-feedback" class="stage2-feedback" role="status" aria-live="polite"></p>' +
