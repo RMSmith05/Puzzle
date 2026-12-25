@@ -296,11 +296,15 @@
     });
   }
 
+  function focusWithoutScroll(input) {
+    if (input) input.focus({ preventScroll: true });
+  }
+
   function focusEntry(item) {
     setActiveEntry(item.id);
     setMobileView('board');
     const start = cellInputs.get(cellKey(item.gridRow, item.gridCol));
-    if (start) start.focus();
+    focusWithoutScroll(start);
   }
 
   function focusNextCell(item, row, col) {
@@ -309,7 +313,7 @@
     const next = currentIndex >= 0 ? cells[currentIndex + 1] : null;
     if (next) {
       const nextInput = cellInputs.get(cellKey(next.row, next.col));
-      if (nextInput) nextInput.focus();
+      focusWithoutScroll(nextInput);
     }
   }
 
@@ -364,7 +368,7 @@
       const next = cellInputs.get(cellKey(row + delta[0], col + delta[1]));
       if (next) {
         event.preventDefault();
-        next.focus();
+        focusWithoutScroll(next);
       }
       return;
     }
@@ -377,7 +381,7 @@
         event.preventDefault();
         const previous = cells[index - 1];
         const previousInput = cellInputs.get(cellKey(previous.row, previous.col));
-        if (previousInput) previousInput.focus();
+        focusWithoutScroll(previousInput);
       }
     }
   });
