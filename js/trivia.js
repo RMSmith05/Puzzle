@@ -43,18 +43,7 @@
       escapeHTML(prompt.slice(index + blankText.length));
   }
 
-  function shuffle(items) {
-    const shuffled = items.slice();
-    for (let index = shuffled.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(Math.random() * (index + 1));
-      const swap = shuffled[index];
-      shuffled[index] = shuffled[swapIndex];
-      shuffled[swapIndex] = swap;
-    }
-    return shuffled;
-  }
-
-  const shuffledItems = shuffle(stage.items);
+  const shuffledItems = stage.items.slice().sort(function (a, b) { return a.number - b.number; });
   list.innerHTML = shuffledItems.map(function (item) {
     return '<article class="trivia-card" data-trivia-item="' + escapeHTML(item.id) + '">' +
       '<div class="trivia-card-heading">' +
