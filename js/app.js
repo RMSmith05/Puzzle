@@ -200,13 +200,12 @@
   function renderStage() {
     const html = '<section class="crossword-stage" aria-labelledby="crossword-heading">' +
       '<h2 id="crossword-heading" class="visually-hidden">Crossword puzzle</h2>' +
-      '<div class="crossword-mobile-tabs" role="tablist" aria-label="Crossword sections">' +
-      '<button class="crossword-view-tab is-selected" type="button" role="tab" aria-selected="true" data-crossword-view="board">Crossword</button>' +
-      '<button class="crossword-view-tab" type="button" role="tab" aria-selected="false" data-crossword-view="clues">Clues</button>' +
+      '<div class="crossword-mobile-controls">' +
+      '<button class="crossword-clues-toggle" type="button" data-clues-toggle aria-expanded="false" aria-controls="crossword-clue-panel">Show clues</button>' +
       '</div>' +
       '<div class="crossword-layout">' +
-      '<div class="crossword-board-panel" role="tabpanel" aria-label="Crossword board">' + renderCrosswordGrid() + '</div>' +
-      '<div class="clue-panel" role="tabpanel" aria-label="Crossword clues">' +
+      '<div class="crossword-board-panel" aria-label="Crossword board">' + renderCrosswordGrid() + '</div>' +
+      '<div class="clue-panel" id="crossword-clue-panel" aria-label="Crossword clues">' +
       renderClues('across') + renderClues('down') +
       '</div></div>' +
       '<div class="crossword-submit-area">' +
@@ -218,7 +217,7 @@
     stagesRoot.querySelectorAll('[data-grid-input]').forEach(function (input) {
       cellInputs.set(input.getAttribute('data-grid-input'), input);
     });
-    setMobileView('board');
+    setMobileClues(false);
     updateResult();
   }
 
@@ -284,16 +283,13 @@
     });
   }
 
-  function setMobileView(view) {
+  function setMobileClues(open) {
     const layout = stagesRoot.querySelector('.crossword-layout');
-    if (!layout) return;
-    layout.classList.toggle('show-clues', view === 'clues');
-    stagesRoot.querySelectorAll('[data-crossword-view]').forEach(function (button) {
-      const selected = button.getAttribute('data-crossword-view') === view;
-      button.classList.toggle('is-selected', selected);
-      button.setAttribute('aria-selected', String(selected));
-      button.tabIndex = selected ? 0 : -1;
-    });
+    const toggle = stagesRoot.querySelector('[data-clues-toggle]');
+    if (!layout || !toggle) return;
+    layout.classList.toggle('show-clues', Boolean(open));
+    toggle.setAttribute('aria-expanded', String(Boolean(open)));
+    toggle.textContent = open ? 'Hide clues' : 'Show clues';
   }
 
   function focusWithoutScroll(input) {
@@ -410,9 +406,10 @@
   });
 
   stagesRoot.addEventListener('click', function (event) {
-    const viewButton = event.target.closest('[data-crossword-view]');
-    if (viewButton) {
-      setMobileView(viewButton.getAttribute('data-crossword-view'));
+    const cluesToggle = event.target.closest('[data-clues-toggle]');
+    if (cluesToggle) {
+      const isOpen = cluesToggle.getAttribute('aria-expanded') === 'true';
+      setMobileClues(!isOpen);
       return;
     }
 
