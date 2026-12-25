@@ -7,7 +7,7 @@
   const roundLabel = document.getElementById('stage2-round-label');
   const progress = document.getElementById('stage2-progress');
   const storageKey = 'christmas-picture-challenge-v1';
-  const ROUND_SECONDS = 15;
+  const ROUND_SECONDS = 20;
   let round = 1;
   let queue = [];
   let queueIndex = 0;
@@ -91,7 +91,7 @@
       round += 1;
       beginRound(round);
     } else {
-      showPuzzle();
+      finish();
     }
   }
 
