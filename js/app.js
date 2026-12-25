@@ -218,6 +218,7 @@
     stagesRoot.querySelectorAll('[data-grid-input]').forEach(function (input) {
       cellInputs.set(input.getAttribute('data-grid-input'), input);
     });
+    setMobileView('board');
     updateResult();
   }
 
