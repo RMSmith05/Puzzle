@@ -104,7 +104,7 @@
     if (item.imageRound1) images.push('<img src="' + escapeHTML(item.imageRound1) + '" alt="Picture clue for puzzle ' + item.number + '">');
     if (round >= 2 && item.imageRound2) images.push('<img src="' + escapeHTML(item.imageRound2) + '" alt="Additional picture clue for puzzle ' + item.number + '">');
     const crosswordAnswers = Array.isArray(item.crosswordAnswers) && item.crosswordAnswers.length
-      ? '<div class="stage2-crossword-hints"><h2>Crossword answers</h2><ul>' + item.crosswordAnswers.map(function (answer) { return '<li>' + escapeHTML(answer) + '</li>'; }).join('') + '</ul></div>'
+      ? '<div class="stage2-crossword-hints"><h2>Crossword clues</h2><ul>' + item.crosswordAnswers.map(function (answer) { return '<li>' + escapeHTML(answer) + '</li>'; }).join('') + '</ul></div>'
       : '';
     const hint = round >= 2 && item.secondHint ? '<p class="stage2-text-hint">' + escapeHTML(item.secondHint) + '</p>' : '';
     const scramble = round >= 3 ? '<p class="stage2-scramble-label">Unscramble this:</p><p class="stage2-scramble">' + escapeHTML(makeScramble(item)) + '</p>' : '';
