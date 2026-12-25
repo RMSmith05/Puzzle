@@ -64,6 +64,9 @@
   }
 
   function currentItem() { return stage.items[queue[queueIndex]]; }
+  function focusWithoutScroll(input) {
+    if (input) input.focus({ preventScroll: true });
+  }
   function stopTimer() { if (interval) window.clearInterval(interval); interval = null; }
 
   function updateProgress() {
@@ -108,7 +111,7 @@
       (timed ? '<span class="stage2-countdown" id="stage2-countdown">' + remaining + 's</span>' : '<span class="stage2-countdown untimed">No timer</span>') + '</div>' +
       '<div class="stage2-images">' + images.join('') + '</div>' + hint + scramble +
       '<form id="stage2-answer-form" class="stage2-answer-form" autocomplete="off">' +
-      '<label for="stage2-answer">Your answer</label><div class="stage2-answer-row"><input id="stage2-answer" type="text" autocomplete="off" autofocus required><button class="submit-button" type="submit">Guess</button></div></form>' +
+      '<label for="stage2-answer">Your answer</label><div class="stage2-answer-row"><input id="stage2-answer" type="text" autocomplete="off" required><button class="submit-button" type="submit">Guess</button></div></form>' +
       '<p id="stage2-feedback" class="stage2-feedback" role="status" aria-live="polite"></p>' +
       '<div class="stage2-guess-history"><h2>Previous guesses</h2><ul id="stage2-guess-list"></ul></div>';
     const list = document.getElementById('stage2-guess-list');
@@ -140,7 +143,7 @@
         li.textContent = value;
         guessList.appendChild(li);
         input.value = '';
-        input.focus();
+        focusWithoutScroll(input);
       }
     });
     updateProgress();
@@ -157,7 +160,7 @@
       }, 1000);
     }
     const input = document.getElementById('stage2-answer');
-    if (input) input.focus();
+    focusWithoutScroll(input);
   }
 
   function finish() {
