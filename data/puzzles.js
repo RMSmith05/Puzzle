@@ -36,12 +36,12 @@ window.PUZZLE_CONTENT = {
       title: 'Picture Challenge',
       description: 'Solve six picture clues across up to four rounds.',
       items: [
-        { id: 'picture-01', number: 1, answer: 'Eminem', acceptedAnswers: ['Eminem'], imageRound1: './Puzzle-Images/Clue1-a.png', imageRound2: './Puzzle-Images/Clue1-b.png' },
-        { id: 'picture-02', number: 2, answer: 'West Virginia', acceptedAnswers: ['West Virginia'], imageRound1: './Puzzle-Images/Clue2-a.png', imageRound2: './Puzzle-Images/Clue2-b.png' },
-        { id: 'picture-03', number: 3, answer: 'Music City', acceptedAnswers: ['Music City'], imageRound1: './Puzzle-Images/Clue3-a.png', secondHint: 'The primary nickname for this Tennessee city.' },
-        { id: 'picture-04', number: 4, answer: 'Dalmatian', acceptedAnswers: ['Dalmatian'], imageRound1: './Puzzle-Images/Clue4-a.png', imageRound2: './Puzzle-Images/Clue4-b.png' },
-        { id: 'picture-05', number: 5, answer: 'Lawyer', acceptedAnswers: ['Lawyer', 'Justice', 'Judge'], imageRound1: './Puzzle-Images/Clue5-a.png', imageRound2: './Puzzle-Images/Clue5-b.png' },
-        { id: 'picture-06', number: 6, answer: 'HIMYM', acceptedAnswers: ['HIMYM', 'How I Met Your Mother'], imageRound1: './Puzzle-Images/Clue6-a.png', imageRound2: './Puzzle-Images/Clue6-b.png' }
+        { id: 'picture-01', number: 1, answer: 'Eminem', acceptedAnswers: ['Eminem'], crosswordAnswers: ['1 Down: Candy', '13 Down: Artist'], imageRound1: './Puzzle-Images/Clue1-a.png', imageRound2: './Puzzle-Images/Clue1-b.png' },
+        { id: 'picture-02', number: 2, answer: 'West Virginia', acceptedAnswers: ['West Virginia'], crosswordAnswers: ['3 Down: Wheeling', '2 Across: Mountains'], imageRound1: './Puzzle-Images/Clue2-a.png', imageRound2: './Puzzle-Images/Clue2-b.png' },
+        { id: 'picture-03', number: 3, answer: 'Music City', acceptedAnswers: ['Music City'], crosswordAnswers: ['4 Down: Commodores', '14 Across: Broadway'], imageRound1: './Puzzle-Images/Clue3-a.png', secondHint: 'The primary nickname for this Tennessee city.' },
+        { id: 'picture-04', number: 4, answer: 'Dalmatian', acceptedAnswers: ['Dalmatian'], crosswordAnswers: ['5 Down: Antagonist', '6 Across: Firehouse', '7 Across: Hundred and One'], imageRound1: './Puzzle-Images/Clue4-a.png', imageRound2: './Puzzle-Images/Clue4-b.png' },
+        { id: 'picture-05', number: 5, answer: 'Lawyer', acceptedAnswers: ['Lawyer', 'Justice', 'Judge'], crosswordAnswers: ['9 Down: Appeal', '8 Across: Objection', '12 Across: Hearing'], imageRound1: './Puzzle-Images/Clue5-a.png', imageRound2: './Puzzle-Images/Clue5-b.png' },
+        { id: 'picture-06', number: 6, answer: 'HIMYM', acceptedAnswers: ['HIMYM', 'How I Met Your Mother'], crosswordAnswers: ['10 Down: Robin', '11 Down: Story'], imageRound1: './Puzzle-Images/Clue6-a.png', imageRound2: './Puzzle-Images/Clue6-b.png' }
       ]
     },
     {
