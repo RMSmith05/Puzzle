@@ -480,3 +480,44 @@ h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; }
   .stage2-answer-row { grid-template-columns: 1fr; }
   .stage2-answer-row .submit-button { width: 100%; }
 }
+
+
+/* Mobile crossword: switch between a readable board and clue list. */
+.crossword-mobile-tabs { display: none; }
+.crossword-board-panel { min-width: 0; }
+@media (max-width: 620px) {
+  .crossword-mobile-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35rem;
+    margin: 0 0 .85rem;
+    padding: .3rem;
+    background: #e9eee9;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .crossword-view-tab {
+    min-height: 46px;
+    padding: .65rem 1rem;
+    color: var(--evergreen-dark);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .crossword-view-tab.is-selected {
+    color: white;
+    background: var(--evergreen);
+    box-shadow: 0 2px 7px rgba(16, 56, 44, .18);
+  }
+  .crossword-layout { display: block; }
+  .crossword-board-panel,
+  .clue-panel { display: none; }
+  .crossword-layout.show-clues .clue-panel { display: grid; }
+  .crossword-layout:not(.show-clues) .crossword-board-panel { display: block; }
+  .crossword-grid { max-width: 100%; }
+  .crossword-input { font-size: clamp(.75rem, 4vw, 1.35rem); }
+  .crossword-number { font-size: clamp(.48rem, 1.7vw, .68rem); }
+  .crossword-submit-area { margin-top: 1rem; }
+}
