@@ -334,7 +334,7 @@
       '<div class="success-check" aria-hidden="true">✓</div>' +
       '<h2 id="crossword-success-title">Crossword complete!</h2>' +
       '<p>Every answer is correct.</p>' +
-      '<a class="begin-link" href="./stage2-instructions.html">Continue to Stage 2</a>' +
+      '<a class="begin-link" href="./stage2-instructions.html?v=20261225-20sec">Continue to Stage 2</a>' +
       '</div>';
     document.body.appendChild(modal);
     modal.querySelector('.begin-link').focus();
